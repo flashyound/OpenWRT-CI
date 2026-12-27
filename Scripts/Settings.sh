@@ -7,22 +7,29 @@ find ./feeds/luci/collections/ -type f -name "Makefile" -exec sed -i "/attendeds
 #修改默认主题
 find ./feeds/luci/collections/ -type f -name "Makefile" -exec sed -i "s/luci-theme-bootstrap/luci-theme-$WRT_THEME/g" {} +
 #修改immortalwrt.lan关联IP
-find ./feeds/luci/modules/luci-mod-system/ -type f -name "flash.js" -exec sed -i "s/192\.168\.[0-9]*\.[0-9]*/$WRT_IP/g" {} +
-#添加编译日期标识
-find ./feeds/luci/modules/luci-mod-status/ -type f -name "10_system.js" -exec sed -i "s/(\(luciversion || ''\))/(\1) + (' \/ $WRT_MARK-$WRT_DATE')/g" {} +
+find ./feeds/luci/modules/luci-mod-system/ -type f -name "flash.js" -exec sed -i "s/192\.168\.[0-9]*\.[0-9]*/10.0.0.1/g" {} +
 
-#修改默认WIFI账号密码
+#修改系统版本显示：仅保留第一段，并自定义为 ImmortalWRT SNAPSHOT 26.341.31641
+find ./feeds/luci/modules/luci-mod-status/ -type f -name "10_system.js" -exec sed -i "s/(L\.isObject(boardinfo\.release) ? boardinfo\.release\.description + ' \/ ' : '') + (luciversion || '')/L.isObject(boardinfo.release) ? boardinfo.release.description : ''/g" {} +
+sed -i "s/DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION='ImmortalWRT SNAPSHOT 26.341.31641'/" ./package/base-files/files/etc/openwrt_release
+find ./include/ ./package/base-files/ -type f -name "version.mk" -exec sed -i "s/VERSION_NUMBER:=\$(if \$(VERSION_NUMBER),\$(VERSION_NUMBER),SNAPSHOT)/VERSION_NUMBER:=SNAPSHOT 26.341.31641/g" {} +
+
+#修改默认WIFI账号密码及国家代码为China
 WIFI_UC="./package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc"
 ROUTER_TOOL="./package/emortal/luci-app-router-tool/root/etc/config/router-tool"
 for file in "$ROUTER_TOOL" "$WIFI_UC"; do
 	[ -f "$file" ] && sed -i "s/ssid '.*'/ssid '$WRT_SSID'/g; s/key '.*'/key '$WRT_WORD'/g" "$file"
 done
+# 强制设置无线国家代码为 CN (China)
+[ -f "$WIFI_UC" ] && sed -i "s/country='.*'/country='CN'/g; s/country = '.*'/country = 'CN'/g" "$WIFI_UC"
+find ./package/kernel/mac80211/ ./package/network/config/wifi-scripts/ -type f -exec sed -i "s/country='00'/country='CN'/g; s/country=00/country=CN/g" {} +
+find ./package/ -type f \( -name "*mtwifi*" -o -name "*wireless*" \) -exec sed -i "s/CountryCode=US/CountryCode=CN/g; s/CountryRegion=.*/CountryRegion=1/g; s/CountryRegionABand=.*/CountryRegionABand=0/g" {} + 2>/dev/null
 
 CFG_FILE="./package/base-files/files/bin/config_generate"
-#修改默认IP地址
-sed -i "s/192\.168\.[0-9]*\.[0-9]*/$WRT_IP/g" $CFG_FILE
-#修改默认主机名
-sed -i "s/hostname='.*'/hostname='$WRT_NAME'/g" $CFG_FILE
+#修改默认IP地址为10.0.0.1
+sed -i "s/192\.168\.[0-9]*\.[0-9]*/10.0.0.1/g" $CFG_FILE
+#修改默认主机名为S20P
+sed -i "s/hostname='.*'/hostname='S20P'/g" $CFG_FILE
 
 #配置文件修改
 echo "CONFIG_PACKAGE_luci=y" >> ./.config
