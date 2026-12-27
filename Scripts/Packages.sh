@@ -162,3 +162,8 @@ UPDATE_VERSION() {
 if [ -f "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh" ]; then
 	source "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh"
 fi
+# 强制替换为 passwall-packages 仓库中的最新版 xray-core（解决版本低于 26.12.22 报错）
+rm -rf feeds/packages/net/xray-core
+git clone --depth=1 https://github.com temp-pw-pkgs
+cp -rf temp-pw-pkgs/xray-core feeds/packages/net/
+rm -rf temp-pw-pkgs
