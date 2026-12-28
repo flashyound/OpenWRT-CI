@@ -20,11 +20,6 @@ ROUTER_TOOL="./package/emortal/luci-app-router-tool/root/etc/config/router-tool"
 for file in "$ROUTER_TOOL" "$WIFI_UC"; do
 	[ -f "$file" ] && sed -i "s/ssid '.*'/ssid '$WRT_SSID'/g; s/key '.*'/key '$WRT_WORD'/g" "$file"
 done
-# 强制设置无线国家代码为 CN (China)
-[ -f "$WIFI_UC" ] && sed -i "s/country='.*'/country='CN'/g; s/country = '.*'/country = 'CN'/g" "$WIFI_UC"
-find ./package/kernel/mac80211/ ./package/network/config/wifi-scripts/ -type f -exec sed -i "s/country='00'/country='CN'/g; s/country=00/country=CN/g" {} +
-find ./package/ -type f \( -name "*mtwifi*" -o -name "*wireless*" \) -exec sed -i "s/CountryCode=US/CountryCode=CN/g; s/CountryRegion=.*/CountryRegion=1/g; s/CountryRegionABand=.*/CountryRegionABand=0/g" {} + 2>/dev/null
-CFG_FILE="./package/base-files/files/bin/config_generate"
 #修改默认IP地址为10.0.0.1
 sed -i "s/192\.168\.[0-9]*\.[0-9]*/10.0.0.1/g" $CFG_FILE
 #修改默认主机名为S20P
@@ -57,11 +52,6 @@ if [[ "${WRT_TARGET^^}" == *"QUALCOMMAX"* ]]; then
 		echo "qualcommax set up nowifi successfully!"
 	fi
 fi
-
-# 彻底禁止编译易哈希校验失败的 shadowsocks-rust 组件
-sed -i '/shadowsocks-rust/d; /Shadowsocks_Rust/d' ./.config
-echo "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Client=n" >> ./.config
-echo "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Server=n" >> ./.config
 # 首次开机自动配置：切换国内高速源 + 修复 NTFS/FAT 自动挂载中文乱码 + 设置共享编码
 mkdir -p ./package/base-files/files/etc/uci-defaults
 cat << 'EOF' > ./package/base-files/files/etc/uci-defaults/99-custom-init
