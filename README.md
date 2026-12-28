@@ -1,19 +1,3 @@
-# 高质量<免费>交流群
-
-[IPQ技术讨论群](https://qm.qq.com/q/v7nMhzB4oU)
-
-# 高质量<付费>中转站
-
-[Krill-Code](https://www.krill-code.com/register?invite=959NHQCZGT)
-
-# 本地编译器
-
-https://github.com/VIKINGYFY/OWRT-Tools.git
-
-# 自用修改版插件
-
-https://github.com/VIKINGYFY/packages.git
-
 # OpenWRT-CI
 
 官方版：
@@ -29,10 +13,6 @@ https://github.com/VIKINGYFY/immortalwrt.git
 高通版-沉心：
 
 https://github.com/chenxin527/uboot-qsdk12.5-build.git
-
-高通版-小猪：
-
-https://github.com/1980490718/u-boot-2016.git
 
 联发科-全新版：
 
