@@ -12,7 +12,7 @@ find ./feeds/luci/modules/luci-mod-system/ -type f -name "flash.js" -exec sed -i
 #修改系统版本显示：仅保留第一段，并自定义为 ImmortalWRT SNAPSHOT 26.341.31641
 find ./feeds/luci/modules/luci-mod-status/ -type f -name "10_system.js" -exec sed -i "s/(L\.isObject(boardinfo\.release) ? boardinfo\.release\.description + ' \/ ' : '') + (luciversion || '')/L.isObject(boardinfo.release) ? boardinfo.release.description : ''/g" {} +
 sed -i "s/DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION='ImmortalWRT SNAPSHOT 26.341.31641'/" ./package/base-files/files/etc/openwrt_release
-find ./include/ ./package/base-files/ -type f -name "version.mk" -exec sed -i "s/VERSION_NUMBER:=\$(if \$(VERSION_NUMBER),\$(VERSION_NUMBER),SNAPSHOT)/VERSION_NUMBER:=SNAPSHOT 26.341.31641/g" {} +
+find ./include/ ./package/base-files/ -type f -name "version.mk" -exec sed -i "s/VERSION_NUMBER:=\$(if \$(VERSION_NUMBER),\$(VERSION_NUMBER),SNAPSHOT)/VERSION_NUMBER:=SNAPSHOT LuCI 26.358/g" {} +
 
 #修改默认WIFI账号密码及国家代码为China
 WIFI_UC="./package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc"
