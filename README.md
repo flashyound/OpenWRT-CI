@@ -10,10 +10,6 @@ https://github.com/VIKINGYFY/immortalwrt.git
 
 # U-BOOT
 
-高通版-沉心：
-
-https://github.com/chenxin527/uboot-qsdk12.5-build.git
-
 联发科-全新版：
 
 https://github.com/VIKINGYFY/UBOOT-CI/releases
