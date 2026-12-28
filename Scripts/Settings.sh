@@ -62,19 +62,38 @@ fi
 sed -i '/shadowsocks-rust/d; /Shadowsocks_Rust/d' ./.config
 echo "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Client=n" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Server=n" >> ./.config
-# 首次开机自动将软件源替换为国内高速镜像（浙大镜像站，完整支持 snapshots 快照源）
+# 首次开机自动配置：切换国内高速源 + 修复 NTFS/FAT 自动挂载中文乱码 + 设置共享编码
 mkdir -p ./package/base-files/files/etc/uci-defaults
-cat << 'EOF' > ./package/base-files/files/etc/uci-defaults/99-custom-mirrors
+cat << 'EOF' > ./package/base-files/files/etc/uci-defaults/99-custom-init
 #!/bin/sh
-# 兼容新版 apk 包管理器 (25.12 / Snapshot)
+
+# 1. 替换软件源为国内浙大镜像站（完整支持 snapshots 快照源）
 if [ -f /etc/apk/repositories.d/distfeeds.list ]; then
     sed -i 's|https://immortalwrt.org|https://zju.edu.cn|g' /etc/apk/repositories.d/distfeeds.list
 fi
-
-# 兼容传统 opkg 包管理器
 if [ -f /etc/opkg/distfeeds.conf ]; then
     sed -i 's|https://immortalwrt.org|https://zju.edu.cn|g' /etc/opkg/distfeeds.conf
 fi
+
+# 2. 修复 automount 热插拔自动挂载脚本：强制 NTFS 和 FAT32 默认开启 iocharset=utf8
+for f in /etc/hotplug.d/block/*mount*; do
+    if [ -f "$f" ]; then
+        sed -i 's/-t ntfs /-t ntfs -o iocharset=utf8 /g' "$f"
+        sed -i 's/-t ntfs3 /-t ntfs3 -o nls=utf8,force /g' "$f"
+        sed -i 's/-t vfat /-t vfat -o iocharset=utf8 /g' "$f"
+    fi
+done
+
+# 3. 同步设置全局 fstab 匿名自动挂载默认编码
+uci set fstab.@global[0].anon_mount='1'
+uci commit fstab
+
+# 4. 确保 Samba4 / ksmbd 共享全局使用 UTF-8 编码
+if [ -f /etc/samba/smb.conf.template ]; then
+    grep -q "unix charset" /etc/samba/smb.conf.template || sed -i '/\[global\]/a \\tunix charset = UTF-8\n\tdos charset = CP936' /etc/samba/smb.conf.template
+fi
+
 exit 0
 EOF
-chmod +x ./package/base-files/files/etc/uci-defaults/99-custom-mirrors
+chmod +x ./package/base-files/files/etc/uci-defaults/99-custom-init
+
