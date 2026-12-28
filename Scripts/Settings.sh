@@ -62,3 +62,19 @@ fi
 sed -i '/shadowsocks-rust/d; /Shadowsocks_Rust/d' ./.config
 echo "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Client=n" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Server=n" >> ./.config
+# 首次开机自动将软件源替换为国内高速镜像（浙大镜像站，完整支持 snapshots 快照源）
+mkdir -p ./package/base-files/files/etc/uci-defaults
+cat << 'EOF' > ./package/base-files/files/etc/uci-defaults/99-custom-mirrors
+#!/bin/sh
+# 兼容新版 apk 包管理器 (25.12 / Snapshot)
+if [ -f /etc/apk/repositories.d/distfeeds.list ]; then
+    sed -i 's|https://immortalwrt.org|https://zju.edu.cn|g' /etc/apk/repositories.d/distfeeds.list
+fi
+
+# 兼容传统 opkg 包管理器
+if [ -f /etc/opkg/distfeeds.conf ]; then
+    sed -i 's|https://immortalwrt.org|https://zju.edu.cn|g' /etc/opkg/distfeeds.conf
+fi
+exit 0
+EOF
+chmod +x ./package/base-files/files/etc/uci-defaults/99-custom-mirrors
