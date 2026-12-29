@@ -23,6 +23,7 @@ done
 # 强制设置无线国家代码为 CN (China)
 [ -f "$WIFI_UC" ] && sed -i "s/country='.*'/country='CN'/g; s/country = '.*'/country = 'CN'/g" "$WIFI_UC"
 find ./package/kernel/mac80211/ ./package/network/config/wifi-scripts/ -type f -exec sed -i "s/country='00'/country='CN'/g; s/country=00/country=CN/g" {} +
+find ./package/ -type f \( -name "*mtwifi*" -o -name "*wireless*" \) -exec sed -i "s/CountryCode=US/CountryCode=CN/g; s/CountryRegion=.*/CountryRegion=1/g; s/CountryRegionABand=.*/CountryRegionABand=0/g" {} + 2>/dev/null
 
 CFG_FILE="./package/base-files/files/bin/config_generate"
 #修改默认IP地址为10.0.0.1
