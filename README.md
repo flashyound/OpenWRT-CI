@@ -1,3 +1,19 @@
+#浙江大学软件仓：
+https://mirrors.zju.edu.cn/immortalwrt/snapshots/targets/mediatek/filogic/packages/packages.adb
+https://mirrors.zju.edu.cn/immortalwrt/snapshots/packages/aarch64_cortex-a53/base/packages.adb
+https://mirrors.zju.edu.cn/immortalwrt/snapshots/packages/aarch64_cortex-a53/luci/packages.adb
+https://mirrors.zju.edu.cn/immortalwrt/snapshots/packages/aarch64_cortex-a53/packages/packages.adb
+https://mirrors.zju.edu.cn/immortalwrt/snapshots/packages/aarch64_cortex-a53/routing/packages.adb
+https://mirrors.zju.edu.cn/immortalwrt/snapshots/packages/aarch64_cortex-a53/telephony/packages.adb
+
+#ImmortalWRT官方软件仓：
+https://downloads.immortalwrt.org/snapshots/targets/mediatek/filogic/packages/packages.adb
+https://downloads.immortalwrt.org/snapshots/packages/aarch64_cortex-a53/base/packages.adb
+https://downloads.immortalwrt.org/snapshots/packages/aarch64_cortex-a53/luci/packages.adb
+https://downloads.immortalwrt.org/snapshots/packages/aarch64_cortex-a53/packages/packages.adb
+https://downloads.immortalwrt.org/snapshots/packages/aarch64_cortex-a53/routing/packages.adb
+https://downloads.immortalwrt.org/snapshots/packages/aarch64_cortex-a53/telephony/packages.adb
+
 # OpenWRT-CI
 
 官方版：
